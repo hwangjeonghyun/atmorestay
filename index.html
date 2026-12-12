@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>At More</title>
-<meta name="description" content="At More Hongdae, Hyun Stay, at more ddp. 서울 홍대와 동대문의 숙소.">
+<meta name="description" content="at more 01 · hongdae, at more 02 · hongdae, at more 03 · ddp. 서울 홍대와 ddp의 숙소.">
 <meta name="theme-color" content="#F7F7F5">
 <meta property="og:title" content="At More">
-<meta property="og:description" content="Stay close. Rest better. 홍대와 동대문, 세 곳의 숙소.">
+<meta property="og:description" content="Stay close. Rest more, gather more, see more. 홍대와 ddp, 세 곳의 숙소.">
 <meta property="og:image" content="https://atmorestay.com/img/hongdae.jpg">
 <meta property="og:url" content="https://atmorestay.com/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -51,6 +51,7 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; width: 100
 .intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; padding: clamp(4px, 2vh, 28px) 0 clamp(14px, 3vh, 32px); }
 .intro h1 { margin: 0; font-weight: 250; font-size: clamp(30px, 4vw, 60px); line-height: 1.05; letter-spacing: -0.03em; }
 .intro h1 span + span { color: var(--sub); }
+.intro h1 { text-wrap: balance; }
 .intro p { margin: 0; font-size: clamp(14px, 1.2vw, 17px); color: var(--sub); }
 
 .stays { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.4vw, 20px); }
@@ -66,7 +67,9 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; width: 100
 .stay[data-k="ddp"] img { object-position: 72% 50%; }
 .stay figure a:hover img { transform: scale(1.025); }
 .stay .body { flex: none; padding: 18px 20px 20px; display: flex; flex-direction: column; }
-.stay .name { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.stay .name { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.stay .alias { margin: 0; font-size: 14px; line-height: 1.35; color: var(--sub); }
+.stay .tag strong { font-weight: 600; }
 .stay h2 { margin: 0; font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; display: flex; align-items: center; gap: 9px; min-width: 0; }
 .stay h2::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
 .stay .area { margin: 0; font-size: 13px; color: var(--sub); white-space: nowrap; }
@@ -95,17 +98,18 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; width: 100
 @media (max-width: 900px) {
   .top { padding: 12px var(--gutter); }
   .intro { flex-direction: column; gap: 4px; padding: 2px 0 14px; }
-  .intro h1 { font-size: clamp(26px, 7.4vw, 34px); }
+  .intro h1 { font-size: clamp(23px, 6.2vw, 32px); line-height: 1.12; }
   .intro p { font-size: 13.5px; }
   .stays { display: flex; flex-direction: column; gap: 10px; }
-  .stay { flex: 1 1 0; flex-direction: row; min-height: 150px; border-radius: 14px; }
+  .stay { flex: 1 0 auto; flex-direction: row; min-height: 150px; border-radius: 14px; }
   .stay figure { flex: 0 0 34%; min-height: 0; }
-  .stay .body { flex: 1; min-width: 0; padding: 12px 14px; justify-content: center; }
+  .stay .body { flex: 1; min-width: 0; padding: 9px 11px; justify-content: center; }
+  .stay .alias { font-size: 12.5px; }
   .stay .name { flex-direction: column; align-items: flex-start; gap: 1px; }
   .stay h2 { font-size: 18px; gap: 7px; }
   .stay h2::before { width: 7px; height: 7px; }
   .stay .area { font-size: 12px; }
-  .stay .tag { margin-top: 5px; font-size: 13.5px; line-height: 1.4; }
+  .stay .tag { margin-top: 3px; font-size: 13px; line-height: 1.35; }
   .stay ul { display: none; }
   .actions { padding-top: 10px; }
   .btn { min-height: 38px; font-size: 13px; padding: 0 12px; }
@@ -117,6 +121,9 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; width: 100
   .foot .ids { margin-left: 0; }
 }
 @media (max-width: 900px) and (min-height: 760px) { .stay ul { display: block; margin-top: 6px; padding-top: 6px; font-size: 12px; line-height: 1.45; } }
+@media (max-width: 390px) { .actions { gap: 5px; } .btn, .btn.line { padding: 0 8px; } }
+@media (max-width: 360px) { .stay figure { flex-basis: 29%; } .stay .body { padding: 9px; } .btn.main { white-space: normal; text-align: center; line-height: 1.25; } }
+@media (min-width: 901px) and (max-width: 1120px) { .btn .full { display: none; } .btn .short { display: inline; } }
 @media (prefers-reduced-motion: reduce) { .stay img { transition: none; } .stay figure a:hover img { transform: none; } }
 </style>
 </head>
@@ -136,7 +143,7 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; width: 100
 
 <main>
   <section class="intro">
-    <h1><span>Stay close.</span> <span>Rest better.</span></h1>
+    <h1><span>Stay close.</span> <span>Rest more, gather more, see more.</span></h1>
     <p data-t="lead"></p>
   </section>
   <section class="stays" id="stays" aria-label="Stays"></section>
@@ -149,46 +156,53 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; width: 100
 
 <script>
 var STAYS = [
-  { k: "hongdae", name: "At More Hongdae", url: "https://hongdae.atmorestay.com", airbnb: "https://www.airbnb.co.kr/h/atmorehd" },
-  { k: "hyunstay", name: "Hyun Stay", url: "https://hyunstay.atmorestay.com", airbnb: "https://www.airbnb.co.kr/h/hyunstay1234" },
-  { k: "ddp", name: "at more ddp", url: "https://ddp.atmorestay.com", airbnb: "https://www.airbnb.co.kr/h/atmoreddp" }
+  { k: "hyunstay", name: "at more 01 · hongdae", slogan: "gather more", url: "https://hyunstay.atmorestay.com", airbnb: "https://www.airbnb.co.kr/h/hyunstay1234" },
+  { k: "hongdae", name: "at more 02 · hongdae", slogan: "rest more", url: "https://hongdae.atmorestay.com", airbnb: "https://www.airbnb.co.kr/h/atmorehd" },
+  { k: "ddp", name: "at more 03 · ddp", slogan: "see more", url: "https://ddp.atmorestay.com", airbnb: "https://www.airbnb.co.kr/h/atmoreddp" }
 ];
+
+function formerLabel(lang, oldName) {
+  if (Date.now() >= Date.parse("2027-04-01T00:00:00+09:00")) return "";
+  if (lang === "ko") return "(구 " + oldName + ")";
+  if (lang === "en") return "(formerly " + oldName + ")";
+  return "（" + (lang === "ja" ? "旧 " : "原 ") + oldName + "）";
+}
 
 var T = {
   "ko": {
-    lead: "홍대와 동대문, 세 곳의 숙소. 머무는 곳의 안내를 열어 보세요.",
+    lead: "홍대와 ddp, 세 곳의 숙소. 머무는 곳의 안내를 열어 보세요.",
     guide: "숙소 안내 보기", book: "에어비앤비에서 보기", contact: "문의",
-    hongdae: { area: "서울 마포구, 홍대", tag: "홍대의 중심, 조용한 쉼은 그대로.", facts: ["홍대입구역 도보 5분", "최대 6명, 침실 2개, 퀸베드 3개", "무료 주차 1대"] },
-    hyunstay: { area: "서울 마포구, 홍대", tag: "홍대 가까이, 오래 머물고 싶은 집.", facts: ["홍대입구역 도보 5분", "최대 8명, 침실 3개", "욕실 1개"] },
-    ddp: { area: "서울 중구, 동대문", tag: "동대문의 한가운데, 조용한 쉼은 그대로.", facts: ["동대문역사문화공원역 도보 3분", "최대 6명, 침실 2개, 침대 3개", "욕실 1.5개"] }
+    hongdae: { area: "서울 마포구, 홍대", tag: "조용히 쉬는 집", facts: ["홍대입구역 도보 5분", "최대 6명, 침실 2개, 퀸베드 3개", "무료 주차 1대"] },
+    hyunstay: { area: "서울 마포구, 홍대", tag: "함께 모이는 집", facts: ["홍대입구역 도보 5분", "최대 8명, 침실 3개", "욕실 1개"] },
+    ddp: { area: "서울 중구, ddp", tag: "남산이 보이는 집", facts: ["동대문역사문화공원역 도보 3분", "최대 6명, 침실 2개, 침대 3개", "욕실 1.5개"] }
   },
   "en": {
-    lead: "Three stays in Hongdae and Dongdaemun. Open the guide for yours.",
+    lead: "Three stays in Hongdae and ddp. Open the guide for yours.",
     guide: "Open guest guide", book: "View on Airbnb", contact: "Contact",
-    hongdae: { area: "Mapo-gu, Hongdae, Seoul", tag: "In the heart of Hongdae. Quiet rest, as it should be.", facts: ["5 min walk to Hongik Univ. Station", "Up to 6 guests, 2 bedrooms, 3 queen beds", "Free parking for 1 car"] },
-    hyunstay: { area: "Mapo-gu, Hongdae, Seoul", tag: "Close to Hongdae. A home you will want to stay in longer.", facts: ["5 min walk to Hongik Univ. Station", "Up to 8 guests, 3 bedrooms", "1 bathroom"] },
-    ddp: { area: "Jung-gu, Dongdaemun, Seoul", tag: "In the heart of Dongdaemun. Quiet rest, as it should be.", facts: ["3-minute walk from Dongdaemun History & Culture Park Station", "Up to 6 guests, 2 bedrooms, 3 beds", "1.5 bathrooms"] }
+    hongdae: { area: "Mapo-gu, Hongdae, Seoul", tag: "A quiet retreat", facts: ["5 min walk to Hongik Univ. Station", "Up to 6 guests, 2 bedrooms, 3 queen beds", "Free parking for 1 car"] },
+    hyunstay: { area: "Mapo-gu, Hongdae, Seoul", tag: "A place to gather", facts: ["5 min walk to Hongik Univ. Station", "Up to 8 guests, 3 bedrooms", "1 bathroom"] },
+    ddp: { area: "Jung-gu, ddp, Seoul", tag: "A view of Namsan", facts: ["3-minute walk from Dongdaemun History & Culture Park Station", "Up to 6 guests, 2 bedrooms, 3 beds", "1.5 bathrooms"] }
   },
   "ja": {
-    lead: "弘大と東大門にある3つの宿。ご滞在先のガイドをご覧ください。",
+    lead: "弘大とddpにある3つの宿。ご滞在先のガイドをご覧ください。",
     guide: "宿のガイドを見る", book: "Airbnbで見る", contact: "お問い合わせ",
-    hongdae: { area: "ソウル麻浦区、弘大", tag: "弘大の真ん中で、静かな休息を。", facts: ["弘大入口駅から徒歩5分", "最大6名、寝室2室、クイーンベッド3台", "無料駐車場1台"] },
-    hyunstay: { area: "ソウル麻浦区、弘大", tag: "弘大のすぐそばで、ゆっくり過ごせる家。", facts: ["弘大入口駅から徒歩5分", "最大8名、寝室3室", "バスルーム1室"] },
-    ddp: { area: "ソウル中区、東大門", tag: "東大門の真ん中で、静かな休息を。", facts: ["東大門歴史文化公園駅から徒歩3分", "最大6名、寝室2室、ベッド3台", "バスルーム1.5室"] }
+    hongdae: { area: "ソウル麻浦区、弘大", tag: "静かにくつろげる家", facts: ["弘大入口駅から徒歩5分", "最大6名、寝室2室、クイーンベッド3台", "無料駐車場1台"] },
+    hyunstay: { area: "ソウル麻浦区、弘大", tag: "みんなで集う家", facts: ["弘大入口駅から徒歩5分", "最大8名、寝室3室", "バスルーム1室"] },
+    ddp: { area: "ソウル中区、ddp", tag: "南山を望む家", facts: ["東大門歴史文化公園駅から徒歩3分", "最大6名、寝室2室、ベッド3台", "バスルーム1.5室"] }
   },
   "zh-CN": {
-    lead: "位于弘大和东大门的三处住宿。请打开您入住地点的指南。",
+    lead: "位于弘大和ddp的三处住宿。请打开您入住地点的指南。",
     guide: "查看入住指南", book: "在 Airbnb 查看", contact: "联系方式",
-    hongdae: { area: "首尔麻浦区，弘大", tag: "弘大的中心，安静的休息不变。", facts: ["步行5分钟到弘大入口站", "最多6人，2间卧室，3张大床", "免费停车1辆"] },
-    hyunstay: { area: "首尔麻浦区，弘大", tag: "紧邻弘大，让人想多住几天的家。", facts: ["步行5分钟到弘大入口站", "最多8人，3间卧室", "1间浴室"] },
-    ddp: { area: "首尔中区，东大门", tag: "东大门的中心，安静的休息不变。", facts: ["从东大门历史文化公园站步行3分钟", "最多6人，2间卧室，3张床", "1.5间浴室"] }
+    hongdae: { area: "首尔麻浦区，弘大", tag: "静享休息的家", facts: ["步行5分钟到弘大入口站", "最多6人，2间卧室，3张大床", "免费停车1辆"] },
+    hyunstay: { area: "首尔麻浦区，弘大", tag: "相聚的家", facts: ["步行5分钟到弘大入口站", "最多8人，3间卧室", "1间浴室"] },
+    ddp: { area: "首尔中区，ddp", tag: "能看见南山的家", facts: ["从东大门历史文化公园站步行3分钟", "最多6人，2间卧室，3张床", "1.5间浴室"] }
   },
   "zh-TW": {
-    lead: "位於弘大和東大門的三處住宿。請打開您入住地點的指南。",
+    lead: "位於弘大和ddp的三處住宿。請打開您入住地點的指南。",
     guide: "查看入住指南", book: "在 Airbnb 查看", contact: "聯絡方式",
-    hongdae: { area: "首爾麻浦區，弘大", tag: "弘大的中心，安靜的休息不變。", facts: ["步行5分鐘到弘大入口站", "最多6人，2間臥室，3張大床", "免費停車1輛"] },
-    hyunstay: { area: "首爾麻浦區，弘大", tag: "緊鄰弘大，讓人想多住幾天的家。", facts: ["步行5分鐘到弘大入口站", "最多8人，3間臥室", "1間浴室"] },
-    ddp: { area: "首爾中區，東大門", tag: "東大門的中心，安靜的休息不變。", facts: ["從東大門歷史文化公園站步行3分鐘", "最多6人，2間臥室，3張床", "1.5間浴室"] }
+    hongdae: { area: "首爾麻浦區，弘大", tag: "靜享休息的家", facts: ["步行5分鐘到弘大入口站", "最多6人，2間臥室，3張大床", "免費停車1輛"] },
+    hyunstay: { area: "首爾麻浦區，弘大", tag: "相聚的家", facts: ["步行5分鐘到弘大入口站", "最多8人，3間臥室", "1間浴室"] },
+    ddp: { area: "首爾中區，ddp", tag: "看得見南山的家", facts: ["從東大門歷史文化公園站步行3分鐘", "最多6人，2間臥室，3張床", "1.5間浴室"] }
   }
 };
 
@@ -221,14 +235,20 @@ function render(lang) {
   var wrap = document.getElementById("stays"); wrap.innerHTML = "";
   STAYS.forEach(function (s) {
     var d = t[s.k];
+    var subtitle = s.k === "hyunstay" ? "현스테이 · Hyun Stay" : formerLabel(lang, s.k === "hongdae" ? "At More Hongdae" : "at more ddp");
+    var displayName = s.name + (subtitle ? " " + subtitle : "");
     var guideUrl = s.url + "/?lang=" + encodeURIComponent(lang);
     var card = el("article", { class: "stay", "data-k": s.k, style: "--c: var(--" + s.k + ")" }, [
-      el("figure", {}, [ el("a", { href: guideUrl, "aria-label": s.name + ", " + t.guide, tabindex: "-1" }, [
-        el("img", { src: "img/" + s.k + ".jpg", alt: s.name, loading: s.k === "hongdae" ? "eager" : "lazy", width: "1100", height: "733" })
+      el("figure", {}, [ el("a", { href: guideUrl, "aria-label": displayName + ", " + t.guide, tabindex: "-1" }, [
+        el("img", { src: "img/" + s.k + ".jpg", alt: displayName, loading: s.k === "hyunstay" ? "eager" : "lazy", width: "1100", height: "733" })
       ]) ]),
       el("div", { class: "body" }, [
-        el("div", { class: "name" }, [el("h2", { text: s.name }), el("p", { class: "area", text: d.area })]),
-        el("p", { class: "tag", text: d.tag }),
+        el("div", { class: "name" }, [
+          el("h2", { text: s.name }),
+          subtitle ? el("p", { class: "alias", text: subtitle }) : null,
+          el("p", { class: "area", text: d.area })
+        ]),
+        el("p", { class: "tag" }, [el("strong", { lang: "en", text: s.slogan }), el("span", { text: " · " + d.tag })]),
         el("ul", {}, d.facts.map(function (f) { return el("li", { text: f }); })),
         el("div", { class: "actions" }, [
           el("a", { class: "btn main", href: guideUrl, text: t.guide }),
