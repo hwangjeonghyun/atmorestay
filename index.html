@@ -161,12 +161,6 @@ var STAYS = [
   { k: "ddp", name: "at more 03 · ddp", slogan: "see more", url: "https://ddp.atmorestay.com", airbnb: "https://www.airbnb.co.kr/h/atmoreddp" }
 ];
 
-function formerLabel(lang, oldName) {
-  if (Date.now() >= Date.parse("2027-04-01T00:00:00+09:00")) return "";
-  if (lang === "ko") return "(구 " + oldName + ")";
-  if (lang === "en") return "(formerly " + oldName + ")";
-  return "（" + (lang === "ja" ? "旧 " : "原 ") + oldName + "）";
-}
 
 var T = {
   "ko": {
@@ -235,7 +229,7 @@ function render(lang) {
   var wrap = document.getElementById("stays"); wrap.innerHTML = "";
   STAYS.forEach(function (s) {
     var d = t[s.k];
-    var subtitle = s.k === "hyunstay" ? "현스테이 · Hyun Stay" : formerLabel(lang, s.k === "hongdae" ? "At More Hongdae" : "at more ddp");
+    var subtitle = s.k === "hyunstay" ? "현스테이 · Hyun Stay" : "";
     var displayName = s.name + (subtitle ? " " + subtitle : "");
     var guideUrl = s.url + "/?lang=" + encodeURIComponent(lang);
     var card = el("article", { class: "stay", "data-k": s.k, style: "--c: var(--" + s.k + ")" }, [
